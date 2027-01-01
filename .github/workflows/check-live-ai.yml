@@ -1,0 +1,37 @@
+name: Check live AVS AI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check backend health
+        env:
+          BASE_URL: https://avs-ai.onrender.com
+        run: |
+          health="$(curl --fail --silent --show-error --max-time 45 "$BASE_URL/api/health")"
+          printf 'Health response: %s\n' "$health"
+          if ! printf '%s' "$health" | grep -Eq '"configured"[[:space:]]*:[[:space:]]*true'; then
+            echo "Backend is reachable but OPENAI_API_KEY is not configured."
+            exit 1
+          fi
+      - name: Send one live chat test
+        env:
+          BASE_URL: https://avs-ai.onrender.com
+        run: |
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+          curl --fail --silent --show-error --no-buffer --max-time 120 \
+            -H 'Content-Type: application/json' \
+            --data '{"messages":[{"role":"user","content":"Reply with a short greeting."}]}' \
+            "$BASE_URL/api/chat" > "$response_file"
+          if ! grep -q 'response.output_text.delta' "$response_file"; then
+            echo "The backend did not stream an OpenAI text response."
+            exit 1
+          fi
+          echo "OpenAI streamed a live text response successfully."
