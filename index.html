@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>AVS AI</title>
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <span>AVS AI</span>
+        </div>
+
+        <button class="new-chat" id="newChat" type="button">
+          <span>New chat</span>
+          <span class="shortcut">Ctrl K</span>
+        </button>
+
+        <nav class="chat-history" aria-label="Chat history">
+          <p class="history-label">Recent</p>
+          <button class="history-item active" type="button">
+            <span>AVS AI introduction</span>
+          </button>
+          <button class="history-item" type="button">
+            <span>Design strategy</span>
+          </button>
+          <button class="history-item" type="button">
+            <span>Project planning</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="profile" type="button" aria-label="Open profile">
+            <span class="avatar">D</span>
+            <span class="profile-copy">
+              <strong>Devaneyan</strong>
+              <small>Personal workspace</small>
+            </span>
+            <span class="dots">•••</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <button class="model-picker" type="button">
+            AVS AI <span>2.0</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </button>
+          <div class="top-actions">
+            <button class="icon-button" type="button" aria-label="Share chat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg>
+            </button>
+            <button class="icon-button" type="button" aria-label="More options">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="chat" id="chat">
+          <div class="welcome" id="welcome">
+            <div class="welcome-mark">A</div>
+            <h1>How can I help you today?</h1>
+          </div>
+
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form class="composer" id="composer">
+            <textarea id="messageInput" rows="1" placeholder="Message AVS AI" aria-label="Message AVS AI"></textarea>
+            <div class="composer-tools">
+              <button class="tool-button" type="button" aria-label="Attach file">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 20H11a6 6 0 0 1 0-12h7a4 4 0 0 1 0 8h-7a2 2 0 0 1 0-4h6"/></svg>
+              </button>
+              <button class="tool-button" type="button" aria-label="Search the web">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+              </button>
+              <button class="tool-button" type="button" aria-label="Reasoning">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/></svg>
+              </button>
+              <button class="send-button" id="sendButton" type="submit" aria-label="Send message" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-7 14-2-5-5-2Z"/></svg>
+              </button>
+            </div>
+          </form>
+          <p class="disclaimer">AVS AI can make mistakes. Check important information.</p>
+        </footer>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

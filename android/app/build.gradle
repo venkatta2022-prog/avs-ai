@@ -1,0 +1,24 @@
+plugins {
+    id "com.android.application"
+}
+
+def avsWebUrl = providers.gradleProperty("AVS_WEB_URL")
+    .getOrElse("https://replace-with-your-render-service.onrender.com")
+
+android {
+    namespace "com.avsai.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.avsai.app"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "AVS_WEB_URL", "\"${avsWebUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
