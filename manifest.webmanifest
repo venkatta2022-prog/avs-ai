@@ -1,16 +1,17 @@
 {
-  "id": "/",
-  "name": "AVS AI",
-  "short_name": "AVS AI",
-  "description": "Chat with AVS AI.",
+  "id": "./",
+  "name": "AV’S AI 2.0 — Offline Assistant",
+  "short_name": "AV’S AI",
+  "description": "A private offline assistant for basic questions, calculations, and writing help.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "categories": ["productivity", "utilities"],
   "icons": [
     {
-      "src": "icons/icon.svg",
+      "src": "./icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

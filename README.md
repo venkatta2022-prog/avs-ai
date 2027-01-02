@@ -1,41 +1,48 @@
-# AVS AI
+# AV’S AI 2.0 — Offline Assistant
 
-A static chat interface backed by a small Node.js server that streams replies from the OpenAI Responses API. The API key is read by the server and is never sent to the browser.
+A beginner-friendly, installable website that works offline after its first successful visit. It uses only local HTML, CSS, and JavaScript: no cloud AI, API keys, account, server, or runtime dependencies.
 
-## Requirements
+## Run it
 
-- Node.js 20.6 or newer
-- An OpenAI API key with access to the selected model
+For service-worker support, serve the folder from `localhost` or an HTTPS static host. For example, with Python installed:
 
-## Run locally
+```sh
+python3 -m http.server 8000
+```
 
-1. Copy `.env.example` to `.env`.
-2. Replace the sample `OPENAI_API_KEY` value with your key.
-3. Start the server:
+Open <http://localhost:8000>, let the app load once, then disconnect or enable airplane mode and reload. On a supported browser, use **Install app** / **Add to Home Screen** to install it. Service workers require HTTPS or localhost; opening `index.html` directly from a file manager does not install the offline cache.
 
-   ```bash
-   node --env-file=.env server.js
-   ```
+The public GitHub Pages version is served over HTTPS and can be installed from its browser menu. The service worker caches the app shell on first visit. Conversations and preferences are saved in that browser on that device.
 
-4. Open <http://127.0.0.1:4173>.
+## What the local assistant can do
 
-The chat streams live responses from OpenAI. Change `OPENAI_MODEL` in `.env` to use another model available to your API account. Keep `.env` private; it is excluded by `.gitignore`.
+- Answer a small set of built-in general-knowledge questions.
+- Calculate basic arithmetic with parentheses and standard operator precedence.
+- Draft simple email/message templates and make basic text edits.
+- Report date and time from the device clock.
+- Explain when a request is beyond its built-in knowledge.
 
-## Install on Android
+This is **not a large language model** and does not search the web. It never presents its local rules as online AI. Review answers and writing suggestions, and verify important facts.
 
-After deploying the HTTPS app, open its URL in Chrome and choose **Install app** or **Add to Home screen** from the browser menu. The app shell is cached for offline launch; AI messages still require an internet connection and the deployed backend.
+## Privacy and offline limits
 
-For an Android APK source project, see [`android/README.md`](android/README.md). An APK can be built after the AVS AI HTTPS URL is deployed and added to `android/gradle.properties`.
+- No network requests are used for chat or settings. The service worker only fetches the app files from the same site during installation/updates.
+- Chat history and settings stay in local browser storage. Clearing site data removes them; this app does not sync or back up chats.
+- Speech synthesis depends on voices installed on the device. Speech recognition is optional, browser-dependent, and some browsers use an internet service for recognition; typing always works offline.
+- The connection indicator shows whether the device is online, while the assistant remains local either way.
 
-## Deploy to Render
+## Project files
 
-1. Push this project to a GitHub repository that your Render account can access.
-2. In Render, create a **Blueprint** from that repository and apply `render.yaml`.
-3. In the new service's environment settings, add `OPENAI_API_KEY` as a secret, then deploy.
-4. Open the `onrender.com` URL shown in the service dashboard.
+- `index.html`, `styles.css`: responsive interface and theme.
+- `assistant-core.js`: small, local rules-based assistant and safe arithmetic parser.
+- `app-offline.js`: chat history, settings, speech controls, and UI.
+- `sw.js`, `manifest.webmanifest`: offline app-shell cache and install metadata.
+- `assistant-core.test.js`: focused tests for local answers and arithmetic.
 
-The server allows up to 10 chat requests per client IP per minute. Public deployment can still incur API usage; set spending limits in your OpenAI account as well.
+Run the assistant tests with Node.js:
 
-## Public UI preview
+```sh
+node --test assistant-core.test.js
+```
 
-The GitHub Pages workflow publishes a static interface preview from the `main` branch. It does not host the Node.js backend, so real AI replies remain unavailable until the Render service is deployed.
+No packages need to be installed.

@@ -1,104 +1,169 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>AVS AI</title>
-    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090909">
+    <meta name="description" content="AV’S AI 2.0 is a private, offline-first personal assistant.">
+    <title>AV’S AI 2.0 — Offline Personal Assistant</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./assistant-core.js" defer></script>
+    <script src="./app-offline.js" defer></script>
   </head>
   <body>
-    <div class="app">
-      <aside class="sidebar" id="sidebar">
-        <div class="brand">
-          <div class="brand-mark">A</div>
-          <span>AVS AI</span>
-        </div>
-
-        <button class="new-chat" id="newChat" type="button">
-          <span>New chat</span>
-          <span class="shortcut">Ctrl K</span>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="AV'S AI home">
+        <span class="brand-mark" aria-hidden="true"><span>A</span><i>V</i></span>
+        <span class="brand-name">AV’S <b>AI</b> <small>2.0</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="availability ready" id="offline-status"><i></i><span>OFFLINE ASSISTANT</span></span>
+        <button class="icon-button" id="open-settings-top" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8.3 8.3 0 0 1-1.7 1l-.3 1.9h-3l-.3-1.9a8.3 8.3 0 0 1-1.7-1l-1.7.7-1.5-2.6 1.4-1.1a7.8 7.8 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8.3 8.3 0 0 1 1.7-1l.3-1.9h3l.3 1.9a8.3 8.3 0 0 1 1.7 1l1.7-.7 1.5 2.6-1.4 1.1a7.8 7.8 0 0 1 0 1.9Z"/></svg>
         </button>
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open chat history" title="Chat history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </header>
 
-        <nav class="chat-history" aria-label="Chat history">
-          <p class="history-label">Recent</p>
-          <button class="history-item active" type="button">
-            <span>AVS AI introduction</span>
+    <main>
+      <section class="landing" id="landing">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A NEW KIND OF INTELLIGENCE</div>
+          <div class="hero-emblem" aria-hidden="true">
+            <div class="emblem-ring ring-one"></div>
+            <div class="emblem-ring ring-two"></div>
+            <div class="emblem-core"><span>A</span><i>V</i><b></b></div>
+            <span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span>
+          </div>
+          <h1>Hello! I’m <span>AV’S AI.</span></h1>
+          <p class="hero-subtitle">Your intelligence. Your assistant.<br><strong>Your future.</strong></p>
+          <p class="hero-description">A private, on-device assistant for simple questions, calculations, and writing help — no account, internet, or cloud AI required.</p>
+          <button class="primary-button start-button" id="start-chat">
+            <span>Start chatting</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </button>
-          <button class="history-item" type="button">
-            <span>Design strategy</span>
-          </button>
-          <button class="history-item" type="button">
-            <span>Project planning</span>
-          </button>
-        </nav>
-
-        <div class="sidebar-footer">
-          <button class="profile" type="button" aria-label="Open profile">
-            <span class="avatar">D</span>
-            <span class="profile-copy">
-              <strong>Devaneyan</strong>
-              <small>Personal workspace</small>
-            </span>
-            <span class="dots">•••</span>
-          </button>
+          <div class="hero-note"><span class="spark">✳</span> YOUR PERSONAL INTELLIGENT AI ASSISTANT</div>
         </div>
-      </aside>
+        <div class="feature-row">
+          <article class="feature-card">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 7v5c0 4.4 3.2 7.5 7.5 9 4.3-1.5 7.5-4.6 7.5-9V7L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span><b>Works offline</b><small>Use it after the first visit.</small></span>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <span><b>Local assistant</b><small>Built-in answers and calculations.</small></span>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-6-6 6 6 6-6M6 7l6-4 6 4"/></svg></span>
+            <span><b>Your data stays here</b><small>Conversations remain on this device.</small></span>
+          </article>
+        </div>
+      </section>
 
-      <main class="main">
-        <header class="topbar">
-          <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Toggle sidebar">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <section class="chat-layout hidden" id="chat-layout" aria-label="AI chat">
+        <aside class="sidebar" id="sidebar">
+          <button class="new-chat-button" id="new-chat">
+            <span class="plus">+</span> New conversation <kbd>⌘ K</kbd>
           </button>
-          <button class="model-picker" type="button">
-            AVS AI <span>2.0</span>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
-          </button>
-          <div class="top-actions">
-            <button class="icon-button" type="button" aria-label="Share chat">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg>
-            </button>
-            <button class="icon-button" type="button" aria-label="More options">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
-            </button>
+          <div class="history-heading"><span>YOUR CONVERSATIONS</span><span id="chat-count">0</span></div>
+          <div class="history-list" id="history-list"></div>
+          <div class="sidebar-bottom">
+            <div class="privacy-note"><span class="lock-icon">⌑</span><span><b>Private on this device</b><small>History is saved in this browser.</small></span></div>
+            <button class="text-button clear-history" id="clear-history">Clear all history</button>
+            <button class="text-button side-action" id="open-settings">Settings</button>
+            <button class="text-button side-action" id="open-about">About AV’S AI</button>
+            <button class="back-home" id="back-home"><span>←</span> Back to home</button>
           </div>
-        </header>
-
-        <section class="chat" id="chat">
-          <div class="welcome" id="welcome">
-            <div class="welcome-mark">A</div>
-            <h1>How can I help you today?</h1>
-          </div>
-
-          <div class="messages" id="messages" aria-live="polite"></div>
-        </section>
-
-        <footer class="composer-wrap">
-          <form class="composer" id="composer">
-            <textarea id="messageInput" rows="1" placeholder="Message AVS AI" aria-label="Message AVS AI"></textarea>
-            <div class="composer-tools">
-              <button class="tool-button" type="button" aria-label="Attach file">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 20H11a6 6 0 0 1 0-12h7a4 4 0 0 1 0 8h-7a2 2 0 0 1 0-4h6"/></svg>
-              </button>
-              <button class="tool-button" type="button" aria-label="Search the web">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-              </button>
-              <button class="tool-button" type="button" aria-label="Reasoning">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/></svg>
-              </button>
-              <button class="send-button" id="sendButton" type="submit" aria-label="Send message" disabled>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-7 14-2-5-5-2Z"/></svg>
-              </button>
+        </aside>
+        <section class="conversation">
+          <div class="conversation-top">
+            <div class="conversation-title-wrap">
+              <button class="icon-button back-mobile" id="close-sidebar" aria-label="Close chat history"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div><span class="conversation-kicker">YOUR SPACE</span><h2 id="conversation-title">New conversation</h2></div>
             </div>
-          </form>
-          <p class="disclaimer">AVS AI can make mistakes. Check important information.</p>
-        </footer>
-      </main>
-    </div>
-    <script src="app.js"></script>
+            <button class="icon-button rename-button" id="rename-chat" aria-label="Rename conversation" title="Rename conversation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg>
+            </button>
+            <button class="icon-button delete-chat-button" id="delete-chat" aria-label="Delete conversation" title="Delete conversation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-10 4v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg>
+            </button>
+          </div>
+          <div class="messages-scroll" id="messages-scroll">
+            <div class="welcome-state" id="welcome-state">
+              <div class="mini-mark"><span>A</span><i>V</i><b></b></div>
+              <span class="welcome-overline">LOCAL MODE · NO CLOUD AI</span>
+              <h3>What’s on your mind?</h3>
+              <p>I can help with built-in topics, basic writing, arithmetic, and your device’s date and time.</p>
+              <div class="prompt-grid">
+                <button class="suggestion" data-prompt="What time is it?"><span>◷</span> Date &amp; time <b>↗</b></button>
+                <button class="suggestion" data-prompt="(12 + 8) * 3"><span>⌘</span> Try a calculation <b>↗</b></button>
+                <button class="suggestion" data-prompt="What is photosynthesis?"><span>✳</span> Ask a built-in topic <b>↗</b></button>
+                <button class="suggestion" data-prompt="Rewrite: i dont know what to say"><span>↗</span> Improve some writing <b>↗</b></button>
+              </div>
+            </div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+          </div>
+          <div class="composer-area">
+            <div class="voice-status hidden" id="voice-status" role="status"></div>
+            <form class="composer" id="chat-form">
+              <textarea id="message-input" rows="1" maxlength="10000" placeholder="Message AV’S AI..." aria-label="Message AV'S AI"></textarea>
+              <div class="composer-controls">
+                <div class="composer-tools">
+                  <button class="tool-button" type="button" id="voice-input" aria-label="Use voice input" title="Voice input">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></svg>
+                  </button>
+                  <button class="tool-button" type="button" id="voice-output" aria-label="Turn voice responses on" title="Voice responses off">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
+                  </button>
+                  <span class="keyboard-hint">Enter to send · Shift + Enter for a new line</span>
+                </div>
+                <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6-7-1Zm7 1 7-8"/></svg>
+                </button>
+              </div>
+            </form>
+            <p class="disclaimer">Offline assistant · Responses use built-in rules and knowledge, not an online AI model.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="confirm-dialog" id="confirm-dialog">
+      <form method="dialog">
+        <span class="dialog-mark">AV</span>
+        <h2 id="dialog-title">Clear all conversations?</h2>
+        <p id="dialog-copy">This will remove the history saved in this browser.</p>
+        <div class="dialog-actions"><button class="secondary-button" value="cancel">Keep history</button><button class="danger-button" value="confirm">Clear history</button></div>
+      </form>
+    </dialog>
+    <dialog class="confirm-dialog settings-dialog" id="settings-dialog">
+      <form method="dialog">
+        <span class="dialog-mark">PREFERENCES</span>
+        <h2>Settings</h2>
+        <label class="setting-row" for="theme-select"><span><b>Appearance</b><small>Choose the app color theme.</small></span>
+          <select id="theme-select"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select>
+        </label>
+        <label class="setting-row" for="speech-toggle"><span><b>Speak replies</b><small>Use your device’s built-in voice.</small></span>
+          <input id="speech-toggle" type="checkbox">
+        </label>
+        <p class="settings-note">Speech recognition may require browser support and permission. It does not send audio to AV’S AI.</p>
+        <div class="dialog-actions"><button class="secondary-button" value="close">Done</button><button class="text-button about-link" id="settings-about" type="button">About</button></div>
+      </form>
+    </dialog>
+    <dialog class="confirm-dialog about-dialog" id="about-dialog">
+      <form method="dialog">
+        <span class="dialog-mark">AV’S AI 2.0</span>
+        <h2>Your assistant, offline.</h2>
+        <p>AV’S AI is a small local assistant. It uses built-in responses, arithmetic, device date/time, and simple writing rules. It is not a large language model, does not search the web, and does not send your messages to a server.</p>
+        <p class="settings-note">The app shell and your saved chats are stored on this device. Built-in knowledge is limited; verify important information.</p>
+        <div class="dialog-actions"><button class="secondary-button" value="close">Close</button></div>
+      </form>
+    </dialog>
   </body>
 </html>

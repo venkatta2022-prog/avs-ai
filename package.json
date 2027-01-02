@@ -1,0 +1,12 @@
+{
+  "name": "avs-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A privacy-first offline assistant website",
+  "scripts": {
+    "test": "node --test assistant-core.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
